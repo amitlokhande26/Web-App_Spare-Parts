@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inventory with Router</title>
+    <!-- React, React DOM, React Router via CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-router-dom@7/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+    <script src="https://unpkg.com/lucide-react/dist/lucide-react.umd.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50">
+    <div id="root"></div>
+    <script type="text/babel" data-type="module">
+      const { useState } = React;
+      const { BrowserRouter, Routes, Route, Link } = window.ReactRouterDOM;
+      const { motion } = window['framer-motion'];
+      const { Plus, Trash2, Package, Layers, Wrench } = window.lucideReact;
+
+      // Your InventoryApp component (same as before)
+      function InventoryApp() {
+        // … (copy your InventoryApp code here)
+      }
+
+      function Home() {
+        return <h1 className="text-2xl font-bold p-4">Welcome Home!</h1>;
+      }
+
+      function About() {
+        return <h1 className="text-2xl font-bold p-4">About This App</h1>;
+      }
+
+      // Router wrapper
+      function AppRouter() {
+        return (
+          <BrowserRouter>
+            <nav className="p-4 bg-gray-100 mb-4">
+              <Link to="/" className="mr-4">Home</Link>
+              <Link to="/inventory" className="mr-4">Inventory</Link>
+              <Link to="/about">About</Link>
+            </nav>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/inventory" element={<InventoryApp />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<div>Page Not Found</div>} />
+            </Routes>
+          </BrowserRouter>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<AppRouter />);
+    </script>
+  </body>
+</html>
